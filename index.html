@@ -1,7 +1,9 @@
 <!doctype html>
 <html lang="zh-CN">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%236543eb'/%3E%3Ctext x='10' y='28' fill='white' font-size='29'%3E%CF%86%3C/text%3E%3C/svg%3E">
 <title>物理图像 · 从量子场论到标准模型</title>
+<link rel="stylesheet" href="katex/katex.min.css">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px;--ink:#191936;--sub:#565873;--primary:#6542e6;--paper:#fff;--bg:#f5f3ff;--line:#e7e6ef;--soft:#ede8ff}
 html.dark{--ink:#f8f7ff;--sub:#c2c0db;--primary:#af9aff;--paper:#151528;--bg:#201e3b;--line:#33334c;--soft:#343059;color-scheme:dark}
@@ -31,6 +33,15 @@ dialog{background:var(--paper);color:var(--ink);border:0;border-radius:22px;widt
 @media(max-width:680px){header .wrap{height:58px}.brand{font-size:17px;gap:4px}.brand svg{width:29px}nav{gap:14px;font-size:13px}nav a:first-child{display:none}.round{width:33px;height:33px}.wrap{width:90%}.hero .wrap{padding:36px 0 264px}.hero p{font-size:15px}.hero p br{display:none}h1{font-size:49px;margin:16px 0}.buttons{margin-top:20px}.btn{font-size:14px;padding:10px 16px}#field{width:100%;height:270px;top:auto;bottom:0;mask-image:none}.meta{bottom:12px;font-size:12px}section.wrap{padding-top:36px}h2{font-size:24px}.row{margin-bottom:18px}.hint{font-size:12px}.card p{max-width:none}.card svg.art{width:40%}summary{font-size:16px;gap:8px}summary small{font-size:12px}.lesson{margin-left:0;margin-right:0}.card{padding:20px}.brand+nav{margin-left:auto;margin-right:14px}}
 @media(max-width:380px){nav a:nth-child(2),.hint{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.lesson{max-width:750px}
+.lesson p,#explain p{line-height:2;margin:18px 0}
+.lesson p>b{display:block;font-size:18px;margin:26px 0 4px}
+.lesson>b{font-size:17px;color:var(--primary)}
+.lesson .katex,#explain .katex{color:var(--ink);font-size:1.12em}
+.lesson .katex-display,#explain .katex-display{display:block;background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow-x:auto;padding:18px 8px;margin:14px 0;font-size:clamp(15px,1.5vw,19px)}
+.katex-display>.katex{min-width:max-content}
+@media(max-width:480px){dialog{padding:18px}.lesson p,#explain p{line-height:1.95}.lesson p>b{font-size:17px}}
 </style>
 <header><div class="wrap"><a class="brand" href="#home"><svg width="38" height="38" viewBox="-20 -20 40 40" fill="none" stroke="currentColor" stroke-width="1.9"><ellipse rx="18" ry="7" transform="rotate(-35)"/><ellipse rx="18" ry="7" transform="rotate(35)"/><ellipse rx="18" ry="7" transform="rotate(90)"/><circle r="2.5" fill="currentColor"/></svg>物理图像</a>
 <nav><a href="#home" class="active">首页</a><a href="#concept">核心概念</a><a href="#road">学习路线</a><a href="#books">推荐资料</a></nav>
@@ -53,7 +64,16 @@ dialog{background:var(--paper);color:var(--ink);border:0;border-radius:22px;widt
 </section></main>
 <footer><div class="wrap row"><small>物理图像 · 粒子物理学习指南</small><a href="#home">回到顶部 ↑</a></div></footer>
 <dialog id="modal"><div class="row"><h2 id="title"></h2><button class="round" id="closeBtn" aria-label="关闭">✕</button></div><canvas id="demo"></canvas><label id="adjust"><span></span> <input type="range" min="0" max="100" aria-label="调节示意图"></label><div id="explain"></div></dialog>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
 <script>
+function typeset(node){
+  renderMathInElement(node,{delimiters:[
+    {left:'$$',right:'$$',display:true},
+    {left:'$',right:'$',display:false}
+  ]})
+}
+
 window.addEventListener("resize",()=>{if(modal.open)plot()})
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 function read(k){try{return localStorage.getItem(k)}catch{}}
@@ -95,9 +115,9 @@ $('#pause').onclick=toggle;icon();resize();window.addEventListener('resize',resi
 let last=0
 function tick(now){if(playing&&now-last>32&&canvas.getBoundingClientRect().bottom>0){t+=Math.min(60,now-last)*.00085;last=now;if(pulse&&t-pulse.t>4)pulse=null;draw()}requestAnimationFrame(tick)}requestAnimationFrame(tick)
 const topics=[
-['量子场论','QFT','#7043e8','场遍布空间，粒子是场的量子化激发。想象一整片相互连接的振子。','振动模式','把一根弦分成许多小段，每段都能上下振动，相邻小段互相牵动。拖动滑块，数一数两端之间有几个波腹。波腹越多，波长越短。','量子化后，每个简正模式都像一个量子谐振子。给频率 ω 的模式增加一份能量 ℏω，就增加了一个该模式的量子。图中显示的是经典模式的形状，波峰个数不代表粒子数。'],
-['标准模型','SM','#2374d7','哪些场存在？它们如何相互作用？用同一套对称性语言描述三种基本相互作用。','选择世代','把物质粒子按世代排列。每一代都有两种夸克、一种带电轻子和一种中微子。拖动滑块切换三代，观察相同的电荷结构。','日常物质主要由第一代的上夸克、下夸克和电子组成。三代共享规范相互作用的基本结构，但对应粒子的质量不同。中微子的质量和混合需要扩展最小标准模型。'],
-['希格斯机制','HIGGS','#078879','希格斯场在真空中取非零值。由此，W 和 Z 玻色子获得质量，光子仍然无质量。','势能参数','这是墨西哥帽势沿直径的截面。向右拖动，中心从谷底变成山顶，最低点移到两侧。圆点标出一个能量最低的场值。','把曲线绕中心竖轴旋转，就能想象一圈等高的谷底。沿半径方向的小振动对应希格斯粒子。这个简化模型只展示势能形状，滑块不代表真实时间。']]
+['量子场论','QFT','#7043e8','场遍布空间，粒子是场的量子化激发。想象一整片相互连接的振子。','振动模式','把一根弦分成许多小段，每段都能上下振动，相邻小段互相牵动。拖动滑块，数一数两端之间有几个波腹。波腹越多，波长越短。',String.raw`量子化后，每个简正模式都像一个量子谐振子。给角频率为 $\omega$ 的模式增加一个量子，能量就增加一份。$$E_{n+1}-E_n=\hbar\omega$$图中显示的是经典模式的形状，波峰个数不代表粒子数。`],
+['标准模型','SM','#2374d7','哪些场存在？它们如何相互作用？用同一套对称性语言描述三种基本相互作用。','选择世代',String.raw`把物质粒子按世代排列。每一代都有两种夸克、一种带电轻子和一种中微子。拖动滑块切换三代，观察相同的电荷结构。以基本电荷 $e$ 为单位，每代两种夸克的电荷分别为$$Q_u=+\frac{2}{3}e,\quad Q_d=-\frac{1}{3}e$$`,'日常物质主要由第一代的上夸克、下夸克和电子组成。三代共享规范相互作用的基本结构，但对应粒子的质量不同。中微子的质量和混合需要扩展最小标准模型。'],
+['希格斯机制','HIGGS','#078879','希格斯场在真空中取非零值。由此，W 和 Z 玻色子获得质量，光子仍然无质量。','势能参数',String.raw`这是墨西哥帽势沿直径的截面。向右拖动，中心从谷底变成山顶，最低点移到两侧。圆点标出一个能量最低的场值。图中的无量纲势能为$$V(x)=x^4-2ax^2$$滑块越过 50 时，$a$ 从负变正，谷底分裂到 $x=\pm\sqrt{a}$。`,'把曲线绕中心竖轴旋转，就能想象一圈等高的谷底。沿半径方向的小振动对应希格斯粒子。这个简化模型只展示势能形状，滑块不代表真实时间。']]
 function art(n,color){
 let s='',path=(d,o=.7)=>s+='<path d="'+d+'" opacity="'+o+'"/>',ball=(x,y,r)=>s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="url(#g'+n+')" stroke="none"/>'
 if(!n){for(let i=0;i<22;i++)path('M5 '+(65+i)+' C43 '+(68-i*2)+' 49 '+(3+i*6)+' 83 '+(51+i)+' S119 '+(100-i*4)+' 155 '+(26+i),.48);ball(63,37,9);ball(111,77,5)}
@@ -107,7 +127,7 @@ return '<svg class="art" viewBox="0 0 165 120" fill="none" stroke="'+color+'" st
 $('.grid').innerHTML=topics.map(([name,en,c,p],i)=>'<button class="card" style="--c:'+c+'">'+art(i,c)+'<span class="tag">'+en+'</span><h3>'+name+'</h3><p>'+p+'</p><span class="more">互动探索　→</span></button>').join('')
 const modal=$('#modal'),slider=$('#adjust input')
 let current
-all('.card').forEach((el,i)=>el.onclick=()=>{current=i;let a=topics[i];$('#title').textContent=a[0];$('#explain').innerHTML='<p>'+a[5]+'</p><p>'+a[6]+'</p>';slider.max=[6,3,100][i];slider.min=1;slider.value=[2,1,88][i];modal.showModal();plot()})
+all('.card').forEach((el,i)=>el.onclick=()=>{current=i;let a=topics[i];$('#title').textContent=a[0];$('#explain').innerHTML='<p>'+a[5]+'</p><p>'+a[6]+'</p>';slider.max=[6,3,100][i];slider.min=1;slider.value=[2,1,88][i];typeset($('#explain'));modal.showModal();plot()})
 $('#closeBtn').onclick=()=>modal.close()
 slider.oninput=plot
 function plot(){
@@ -121,34 +141,40 @@ g.globalAlpha=.28;g.fillRect(14,i?106:90,W-28,1);g.fillRect(W/2,8,1,164);g.globa
 for(let j=0;j<=300;j++)g.lineTo(16+(W-32)*j/300,at(j/100-1.5));g.stroke()
 if(i){let x=Math.sqrt(Math.max(a,0));dot(W/2+x*(W-32)/3,at(x),7)}else for(let j=0;j<=24;j++)dot(16+(W-32)*j/24,at(j/8-1.5),4)
 }
+
 const lessons=[
-['补齐三个数学工具','1–2 周','从一个弹簧开始，为什么只写能量就能得到运动方程？',
-'<b>从作用量到守恒律。</b> 写下 L = ½mẋ² − ½kx²，沿路径对时间积分得到作用量 S。真实运动使 S 的一阶变化为零，代入欧拉–拉格朗日方程就得到 mẍ = −kx。常说的“最小作用量”更准确地说是驻作用量。诺特定理把连续对称性与守恒量联系起来，例如时间平移对称对应能量守恒。',
-'<b>把时间和空间放在一起。</b> 四矢量 x<sup>μ</sup>包含 (ct, x, y, z)。洛伦兹变换会改变各分量，保持 c²t² − x² − y² − z² 不变。这让我们能写出不同惯性系都适用的场方程。',
-'<b>给振子加一份能量。</b> 量子振子的能级是 Eₙ = ℏω(n + ½)。产生算符 a† 把 n 提高 1，湮灭算符 a 把 n 降低 1，且 a|0⟩ = 0。时间紧时，优先练熟拉格朗日方程和算符代数。',
-'能否从 L 推出弹簧的运动方程，并解释为什么相邻能级差恒为 ℏω？'],
+['补齐三个数学工具','1–2 周','怎样从弹簧的动能和势能推出运动方程？',
+String.raw`<b>把能量写成拉格朗日量</b>设小球质量为 $m$，弹簧劲度系数为 $k$，位移为 $x$。用动能减去势能，就得到拉格朗日量。$$L=\frac12 m\dot{x}^{\,2}-\frac12 kx^2$$这里 $\dot{x}$ 表示速度。把 $L$ 沿一条运动路径对时间积分，就得到作用量 $S$。$$S[x]=\int_{t_1}^{t_2}L\,dt$$固定起点和终点，真实路径满足 $\delta S=0$。这就是驻作用量原理，常称为最小作用量原理。`,
+String.raw`<b>从作用量到运动方程</b>驻作用量条件给出欧拉–拉格朗日方程。把上面的 $L$ 代进去，每一行都能直接算出来。$$\begin{aligned}\frac{d}{dt}\frac{\partial L}{\partial\dot{x}}&=\frac{\partial L}{\partial x}\\[5pt]\frac{d}{dt}(m\dot{x})&=-kx\\[3pt]m\ddot{x}&=-kx\end{aligned}$$最后一行说明，加速度始终指向平衡位置。诺特定理进一步把连续对称性和守恒量联系起来。例如，这个系统的规律不随时间平移而改变，所以能量守恒。`,
+String.raw`<b>把时间和空间放在一起</b>用四矢量 $x^\mu$ 记录一个事件。不同惯性系的观察者可能测出不同的时间和位置，但对时空间隔给出相同的答案。$$\begin{aligned}x^\mu&=(ct,x,y,z)\\s^2&=c^2t^2-x^2-y^2-z^2\end{aligned}$$这里采用时间分量为正的度规约定，间隔相对于原点计算。`,
+String.raw`<b>给振子加一份能量</b>量子谐振子的能级由非负整数 $n$ 标记。即使 $n=0$，仍有零点能。$$E_n=\hbar\omega\left(n+\frac12\right)$$产生算符 $a^\dagger$ 把振子升高一级，湮灭算符 $a$ 把它降低一级。$$\begin{aligned}a^\dagger|n\rangle&=\sqrt{n+1}\,|n+1\rangle\\[4pt]a|n\rangle&=\sqrt{n}\,|n-1\rangle\end{aligned}$$第二行适用于 $n\ge1$。基态已经无法再降低，因此 $a|0\rangle=0$。`,
+String.raw`能否从 $L$ 推出弹簧的运动方程，并解释为什么相邻能级差恒为 $\hbar\omega$？`],
 ['量子场论的物理图像','2–4 周','一条振子链怎样变成粒子？',
-'<b>从离散到连续。</b> 想象用弹簧串起来的一排小球。让间距趋近零，同时保持线密度和波速有限，每个球的位移就变成连续的标量场 φ(x,t)。换到简正模式，每个独立模式都是一个谐振子。量子化后，晶格振动的量子叫声子，相对论性自由标量场的量子则是自旋为零的粒子。',
-'<b>读懂一张图。</b> 自由场的每个模式各自演化，加入 λφ⁴ 相互作用后模式之间能交换能量。费曼图把微扰展开中的项画出来。顶点来自相互作用项，内线对应传播子，描述两点之间的场关联。粒子总数可以改变，能量、动量和相应的守恒荷仍要守恒。',
-'<b>改变观察尺度。</b> 用不同动量探测电荷，真空极化的影响也不同。重整化把理论参数与指定尺度下的测量联系起来，耦合随能标变化称为跑动。可以类比统计物理里逐步粗粒化的重整化群。先练无闭环的树图，再学圈图。',
-'画出 φ⁴ 理论最简单的二入二出树图。为什么一个顶点就够了？'],
+String.raw`<b>从一排小球到一个场</b>用弹簧把小球串起来，记第 $j$ 个小球的位移为 $q_j(t)$。让间距 $a$ 趋近零，同时保持线密度和波速有限，位置就从离散编号变成连续坐标。$$q_j(t)\longrightarrow\phi(x,t),\quad x=ja$$现在，每个位置都有一个随时间变化的位移值。这个函数就是一个经典标量场。`,
+String.raw`<b>把复杂的振动拆开</b>自由场可以分解成独立振动的简正模式。每个模式都像一个量子谐振子。用 $k$ 标记模式，$n_k$ 表示这个模式里的量子数。$$E_k=\hbar\omega_k\left(n_k+\frac12\right)$$增加一个量子，能量就增加 $\hbar\omega_k$。晶格振动的量子叫声子，相对论性自由标量场的量子则是自旋为零的粒子。`,
+String.raw`<b>读懂一张费曼图</b>加入相互作用后，不同模式可以交换能量。例如，实标量场的一种相互作用写成$$\mathcal L_{\mathrm{int}}=-\frac{\lambda}{4!}\phi^4$$四次方对应一个连接四条线的顶点，$\lambda$ 控制相互作用强度。费曼图记录微扰展开中的项，内线对应描述两点关联的传播子。粒子总数可以改变，能量、动量和相应的守恒荷仍然守恒。`,
+String.raw`<b>改变观察尺度</b>用不同动量探测电荷，真空极化的影响也不同。重整化把参数与指定尺度下的测量联系起来。耦合 $g$ 随能标 $\mu$ 的变化称为跑动，其变化率由 $\beta$ 函数描述。$$\beta(g)=\mu\frac{dg}{d\mu}$$可以类比统计物理里逐步粗粒化的重整化群。先练无闭环的树图，再学圈图。`,
+String.raw`画出 $\phi^4$ 理论最简单的二入二出树图。为什么一个顶点就够了？`],
 ['规范对称性','2–3 周','如果每个位置都能独立选择相位，怎样比较相邻两点的场？',
-'<b>从 QED 出发。</b> 给电子场乘上相位 e<sup>iα</sup>，若 α 随位置变化，普通导数会多出一项。把导数换成 D<sub>μ</sub> = ∂<sub>μ</sub> + iqA<sub>μ</sub>，让 A<sub>μ</sub> 随相位选择相应改变，就能抵消这一项。加入电磁场的动力学并量子化，得到光子。',
-'<b>从相位到矩阵。</b> U(1) 的相位相乘可以交换顺序。SU(2) 和 SU(3) 的矩阵变换通常不能交换，因此杨–米尔斯理论中的规范场本身也会相互作用。胶子彼此作用就是一个例子。',
-'<b>质量难题。</b> 直接写入光子的质量项 m²A<sub>μ</sub>A<sup>μ</sup>/2 会破坏通常的局域 U(1) 规范不变性。弱相互作用距离很短，传递它的 W、Z 却很重。怎样在保留规范结构的同时得到质量？',
-'试着对 e<sup>iα(x)</sup>ψ(x) 求导，找出需要规范场抵消的那一项。'],
+String.raw`<b>普通导数多出了一项</b>在量子电动力学中，给带电场 $\psi$ 乘上一个随位置变化的相位。$$\psi^\prime(x)=e^{i\alpha(x)}\psi(x)$$对乘积求导时，导数也会作用在相位上。把公共相位提到左边，就能看清多出来的第二项。$$e^{-i\alpha}\partial_\mu\psi^\prime=\partial_\mu\psi+i(\partial_\mu\alpha)\psi$$`,
+String.raw`<b>用协变导数抵消它</b>设 $q$ 是场的电荷，引入电磁势 $A_\mu$，并规定它随相位选择一起改变。$$\begin{aligned}D_\mu&=\partial_\mu+iqA_\mu\\[4pt]A_\mu^\prime&=A_\mu-\frac{1}{q}\partial_\mu\alpha\end{aligned}$$两项恰好抵消，协变导数和场本身就按相同的方式变换。$$D_\mu^\prime\psi^\prime=e^{i\alpha}D_\mu\psi$$加入电磁场的动力学并量子化，就得到光子。`,
+String.raw`<b>从相位到矩阵</b>$\mathrm{U}(1)$ 的相位相乘可以交换顺序。$\mathrm{SU}(2)$ 和 $\mathrm{SU}(3)$ 的矩阵变换通常不能交换，因此杨–米尔斯理论中的规范场本身也会相互作用。胶子彼此作用就是一个例子。`,
+String.raw`<b>质量难题</b>试着直接给光子加一个质量项。$$\mathcal L_m=\frac12 m_\gamma^2 A_\mu A^\mu$$代入上面的 $A_\mu^\prime$，这个式子通常会改变，破坏局域 $\mathrm{U}(1)$ 规范不变性。那么，如何保留规范结构，又让弱相互作用的 $W$ 和 $Z$ 获得质量？`,
+String.raw`把 $A_\mu^\prime$ 代入 $D_\mu^\prime\psi^\prime$，找出相互抵消的两项。`],
 ['自发对称破缺与希格斯机制','1–2 周','一个对称的势，为什么会有偏离中心的最低点？',
-'<b>先看铁磁体。</b> 在理想各向同性的铁磁体里，各方向地位相同，低温下磁化却会选定一个方向。类似地，V = −μ²|φ|² + λ|φ|⁴（μ²、λ 均为正）在一圈非零场值处最低。打开希格斯互动图，观察中心如何失去稳定性。',
-'<b>沿谷底走，或爬上山坡。</b> 相对论性理论中，连续全局对称性自发破缺会产生无质量的 Goldstone 模式。电弱理论里，在选定规范后，希格斯场的三个方向自由度成为 W⁺、W⁻ 和 Z 的纵向偏振，常说它们被“吃掉”了。径向振动留下来，成为希格斯粒子。',
-'<b>光子为什么例外？</b> 真空保留电磁 U(1)，所以光子仍无质量。可类比超导体的迈斯纳效应，磁场进入材料后迅速衰减，相当于介质中的光子获得有效质量。这个类比只适用于介质内部。',
+String.raw`<b>先看铁磁体</b>在理想各向同性的铁磁体里，各方向地位相同，低温下磁化却会选定一个方向。用复标量场 $\phi$ 模拟这种情形，取 $\mu^2>0$ 和 $\lambda>0$。$$V(\phi)=-\mu^2|\phi|^2+\lambda|\phi|^4$$负的二次项让势能从中心开始下降，正的四次项让它在远处重新升高。`,
+String.raw`<b>算出谷底的位置</b>令 $r=|\phi|$。沿半径对势能求导，找出斜率为零的位置。$$\begin{aligned}\frac{dV}{dr}&=-2\mu^2r+4\lambda r^3\\[5pt]r_{\min}&=\sqrt{\frac{\mu^2}{2\lambda}}\end{aligned}$$中心 $r=0$ 也是驻点，但它是局部极大值。所有半径为 $r_{\min}$ 的点围成一圈等高的谷底。`,
+String.raw`<b>沿谷底走，或爬上山坡</b>相对论性理论中，连续全局对称性自发破缺会产生无质量的 Goldstone 模式。电弱理论里，在选定规范后，希格斯场的三个方向自由度成为 $W^+$、$W^-$ 和 $Z$ 的纵向偏振。径向振动留下来，成为希格斯粒子。`,
+String.raw`<b>光子为什么例外？</b>真空保留电磁 $\mathrm{U}(1)$，所以光子仍无质量。在自然单位制下，电弱理论给出的树级质量为$$\begin{aligned}m_W&=\frac{gv}{2}\\[3pt]m_Z&=\frac{v}{2}\sqrt{g^2+g^{\prime\,2}}\\[3pt]m_\gamma&=0\end{aligned}$$这里 $g$ 和 $g^\prime$ 是两个电弱规范耦合，$v$ 是希格斯真空期望值的尺度。可类比超导体的迈斯纳效应，磁场进入材料后迅速衰减，相当于介质中的光子获得有效质量。`,
 '无质量矢量粒子有两个物理偏振，有质量时有三个。三个弱玻色子一共要增加几个自由度？'],
 ['标准模型全景','2 周','把已知粒子放在一起，哪些规律终于连上了？',
-'<b>物质与相互作用。</b> 三代夸克和轻子组成物质场。SU(3) × SU(2) × U(1) 分别对应色、弱同位旋和弱超荷。八种胶子传递强相互作用，电弱破缺后出现 W⁺、W⁻、Z 和光子。引力不在这套理论中。',
-'<b>左右有别。</b> 带电弱流只耦合左手手征的费米子场及其对应反粒子，镜像变换会交换左右，因此弱相互作用破坏宇称。夸克的弱相互作用本征态和质量本征态不完全重合，CKM 矩阵描述这种混合。',
-'<b>质量从哪里来？</b> 带电费米子通过汤川耦合获得质量，m = yv/√2。真空期望值 v 相同，耦合 y 不同，所以电子和顶夸克的质量相差很大。质子的大部分质量则来自强相互作用的动力学。',
-'<b>2012 年的拼图。</b> ATLAS 和 CMS 发现约 125 GeV 的新玻色子，后续测量表明其性质符合标准模型希格斯粒子的预言。它补齐了标准模型预言的粒子名单，暗物质和中微子质量等问题仍待解答。',
-'分别用一句话解释 W 玻色子、电子和质子的质量来源。']]
+String.raw`<b>物质与相互作用</b>三代夸克和轻子组成物质场。标准模型的规范群由三个因子组成。$$\mathrm{SU}(3)_C\times\mathrm{SU}(2)_L\times\mathrm{U}(1)_Y$$三个下标依次指色、左手弱同位旋和弱超荷。八种胶子传递强相互作用，电弱破缺后出现 $W^+$、$W^-$、$Z$ 和光子。引力不在这套理论中。`,
+String.raw`<b>左右有别</b>带电弱流只耦合左手手征的费米子场及其对应反粒子。镜像变换会交换左右，因此弱相互作用破坏宇称。夸克的弱相互作用本征态和质量本征态不完全重合，CKM 矩阵描述这种混合。以第一代为例，$$d^\prime=V_{ud}d+V_{us}s+V_{ub}b$$和上夸克配对的弱本征态 $d^\prime$ 是下、奇、底三种夸克质量本征态的叠加。`,
+String.raw`<b>质量从哪里来？</b>带电费米子通过汤川耦合获得质量。在自然单位制下，树级关系为$$m_f=\frac{y_f v}{\sqrt{2}},\quad v\approx246\,\mathrm{GeV}$$真空期望值的尺度 $v$ 相同，耦合 $y_f$ 不同，所以电子和顶夸克的质量相差很大。质子的大部分质量则来自强相互作用的动力学。`,
+String.raw`<b>2012 年的拼图</b>ATLAS 和 CMS 发现质量约为 $125\,\mathrm{GeV}$ 的新玻色子。后续测量表明它的性质符合标准模型希格斯粒子的预言。它补齐了标准模型预言的粒子名单，暗物质和中微子质量等问题仍待解答。`,
+String.raw`分别用一句话解释 $W$ 玻色子、电子和质子的质量来源。`]]
 $('#lessons').innerHTML=lessons.map(([name,time,q,...ps],i)=>{let end=ps.pop();return '<details><summary><span>0'+i+'</span>'+name+'<small>'+time+'</small></summary><div class="lesson"><b>'+q+'</b>'+ps.map(p=>'<p>'+p+'</p>').join('')+'<aside><em>自测　</em>'+end+'</aside><label><input type="checkbox" '+(read('done'+i)==='true'?'checked':'')+'> 已完成第 '+i+' 步</label></div></details>'}).join('')
+typeset($('#lessons'))
 const checks=all('details input')
 function progress(){$('#progress').textContent='约 8–13 周　·　已完成 '+checks.filter(x=>x.checked).length+' / 5'}
 checks.forEach((x,i)=>x.onchange=()=>{save('done'+i,x.checked);progress()});progress()
