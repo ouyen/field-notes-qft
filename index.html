@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>物理图像 · 从量子场论到标准模型</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px;--ink:#191936;--sub:#565873;--primary:#6542e6;--paper:#fff;--bg:#f5f3ff;--line:#e7e6ef;--soft:#ede8ff}
+html.dark{--ink:#f8f7ff;--sub:#c2c0db;--primary:#af9aff;--paper:#151528;--bg:#201e3b;--line:#33334c;--soft:#343059;color-scheme:dark}
+body{margin:0;font:16px/1.8 Arial,"PingFang SC","Microsoft Yahei",sans-serif;color:var(--ink);background:var(--paper)}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}svg{vertical-align:middle} .wrap{width:min(1160px,88%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}header .wrap,nav,.brand,.buttons,.btn,.row,.meta,.badge{display:flex;align-items:center}
+header .wrap{height:74px;justify-content:space-between}.brand{font-size:21px;font-weight:800;gap:9px}.brand svg{color:var(--primary)}
+nav{gap:42px;height:100%;font-size:15px;color:var(--sub)}nav a{height:100%;display:grid;place-items:center;position:relative}nav a.active,nav a:hover,a:hover{color:var(--primary)}nav a.active:after{content:'';position:absolute;height:3px;bottom:0;width:26px;background:currentColor;border-radius:8px}
+.round{display:grid;place-items:center;border:1px solid var(--line);width:39px;height:39px;border-radius:50%;background:var(--paper)}.round:hover{color:var(--primary)}
+.hero{position:relative;isolation:isolate;background:radial-gradient(ellipse at 76% 53%,#c6baff65,transparent 50%),linear-gradient(110deg,var(--bg),var(--soft));overflow:hidden}
+.hero .wrap{position:relative;padding:73px 0 76px;pointer-events:none}.hero a,.hero button{pointer-events:auto}
+#field{position:absolute;right:0;top:0;width:62%;height:100%;cursor:crosshair;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 18%)}
+.badge{gap:8px;width:fit-content;font-size:14px;font-weight:bold;color:var(--primary);background:#8055ff12;border:1px solid #8055ff24;border-radius:25px;padding:4px 14px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(54px,5.25vw,78px);line-height:1.17;letter-spacing:-.035em;margin:22px 0;font-weight:850}em{font-style:normal;color:var(--primary)}
+.hero p{font-size:18px;color:var(--sub);line-height:1.9}.buttons{gap:14px;margin-top:32px}.btn{padding:12px 23px;gap:10px;font-weight:bold;background:var(--paper);border:1px solid #8681b54a;border-radius:11px;transition:.2s}.btn:first-child{background:#6643eb;color:white;box-shadow:0 6px 16px #6746e62b}.btn:hover,.card:hover{transform:translateY(-3px)}
+.meta{background:color-mix(in srgb,var(--bg),transparent 18%);border-radius:30px;padding-left:14px;position:absolute;right:0;bottom:29px;color:var(--sub);font-size:13px;gap:11px}.meta button{color:var(--primary)}
+section.wrap{padding:58px 0 14px}.row{justify-content:space-between;gap:12px;margin-bottom:26px}h2{font-size:31px;letter-spacing:-1px;line-height:1.4;display:flex;align-items:center;gap:13px}h2:before{content:'';height:29px;width:5px;background:var(--primary);border-radius:8px}.hint,small{color:var(--sub);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:21px}
+.card{position:relative;text-align:left;border-radius:19px;overflow:hidden;transition:.25s;background:color-mix(in srgb,var(--paper),var(--c) 7%);border:1px solid color-mix(in srgb,var(--paper),var(--c) 17%);padding:25px 26px;display:flex;flex-direction:column;align-items:flex-start}
+.card svg.art{position:absolute;width:min(44%,150px);right:1%;top:6px}.tag{color:var(--c);font:bold 13px Arial;letter-spacing:1px}.dark .tag,.dark .more{color:var(--ink)}h3{font-size:24px;margin:7px 0 24px}.card p,details p,dialog p,.book p{color:var(--sub);line-height:1.9}.more{font-size:14px;color:var(--c);margin-top:auto;padding-top:18px;font-weight:bold}
+details,.book{border-bottom:1px solid var(--line)}details:first-of-type,.book:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:18px;font-size:20px;font-weight:bold;padding:22px 0}summary::-webkit-details-marker{display:none}summary:after{content:'＋';color:var(--primary)}details[open] summary:after{content:'−'}summary small{margin-left:auto;white-space:nowrap;font-weight:400}summary span{background:var(--soft);color:var(--primary);font-size:15px;padding:5px 11px;border-radius:10px}
+.lesson{margin:0 5% 28px 60px;max-width:820px}.lesson p,dialog p{margin:12px 0}b{color:var(--ink)}aside{background:var(--bg);padding:18px 22px;border-radius:12px;margin:20px 0}label{display:block;cursor:pointer;color:var(--primary)}input{accent-color:#6941ec;vertical-align:middle}
+.book{padding:20px 0}.book a,.book strong{font-size:18px;font-weight:bold}.book a{color:var(--primary)}footer{margin-top:50px;padding:28px 0;background:var(--bg)}
+dialog{background:var(--paper);color:var(--ink);border:0;border-radius:22px;width:min(540px,94%);padding:30px}dialog::backdrop{background:#14143170;backdrop-filter:blur(5px)}dialog canvas{width:100%;height:180px;background:var(--bg);border-radius:14px}dialog input{width:55%}dialog .row{margin-bottom:18px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.card svg.art{width:140px}.hero p{font-size:16px}nav{gap:20px}.card p{max-width:76%}}
+@media(max-width:680px){header .wrap{height:58px}.brand{font-size:17px;gap:4px}.brand svg{width:29px}nav{gap:14px;font-size:13px}nav a:first-child{display:none}.round{width:33px;height:33px}.wrap{width:90%}.hero .wrap{padding:36px 0 264px}.hero p{font-size:15px}.hero p br{display:none}h1{font-size:49px;margin:16px 0}.buttons{margin-top:20px}.btn{font-size:14px;padding:10px 16px}#field{width:100%;height:270px;top:auto;bottom:0;mask-image:none}.meta{bottom:12px;font-size:12px}section.wrap{padding-top:36px}h2{font-size:24px}.row{margin-bottom:18px}.hint{font-size:12px}.card p{max-width:none}.card svg.art{width:40%}summary{font-size:16px;gap:8px}summary small{font-size:12px}.lesson{margin-left:0;margin-right:0}.card{padding:20px}.brand+nav{margin-left:auto;margin-right:14px}}
+@media(max-width:380px){nav a:nth-child(2),.hint{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<header><div class="wrap"><a class="brand" href="#home"><svg width="38" height="38" viewBox="-20 -20 40 40" fill="none" stroke="currentColor" stroke-width="1.9"><ellipse rx="18" ry="7" transform="rotate(-35)"/><ellipse rx="18" ry="7" transform="rotate(35)"/><ellipse rx="18" ry="7" transform="rotate(90)"/><circle r="2.5" fill="currentColor"/></svg>物理图像</a>
+<nav><a href="#home" class="active">首页</a><a href="#concept">核心概念</a><a href="#road">学习路线</a><a href="#books">推荐资料</a></nav>
+<button class="round" id="theme" aria-label="切换明暗主题"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M20.8 14A9 9 0 0 1 10 3.2 8.5 8.5 0 0 0 20.8 14Z"/></svg></button></div></header>
+<main>
+<section class="hero" id="home"><canvas id="field" aria-label="量子场的波动示意，点击添加波纹"></canvas><div class="wrap">
+<div class="badge"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"/><path d="m16 8-3 5-5 3 3-5Z"/></svg>粒子物理学习指南</div>
+<h1>从量子场论<br><em>到标准模型</em></h1>
+<p>先建立物理图像，再补上数学细节。<br>用五个步骤，理解场、粒子与质量的起源。</p>
+<div class="buttons"><a class="btn" href="#road" id="start">开始学习 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="btn" href="#concept"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>核心概念</a></div>
+<div class="meta">点击画面激发波纹 <button class="round" id="pause" aria-label="暂停动画"></button></div></div></section>
+<section class="wrap" id="concept"><div class="row"><h2>核心概念</h2><span class="hint">点击卡片，探索物理图像</span></div><div class="grid"></div></section>
+<section class="wrap" id="road"><div class="row"><h2>学习路线</h2><span class="hint" id="progress"></span></div><div id="lessons"></div></section>
+<section class="wrap" id="books"><div class="row"><h2>推荐资料</h2></div>
+<article class="book"><a href="https://www.damtp.cam.ac.uk/user/tong/qft.html" target="_blank" rel="noopener">David Tong · Quantum Field Theory ↗</a><p>剑桥大学免费讲义。配合第 1 步，先读经典场论和自由场量子化，再看相互作用。</p></article>
+<article class="book"><a href="https://www.damtp.cam.ac.uk/user/tong/teaching.html" target="_blank" rel="noopener">David Tong · The Standard Model ↗</a><p>在讲义目录中选择标准模型课程。配合第 2–4 步，把非阿贝尔规范理论、电弱破缺和粒子谱连起来。</p></article>
+<article class="book"><strong>A. Zee · Quantum Field Theory in a Nutshell</strong><p>想培养直觉时选读。读完一节，试着用自己的话解释公式描述的物理过程。</p></article>
+<article class="book"><strong>David Griffiths · Introduction to Elementary Particles</strong><p>适合并行阅读。从实验中的衰变、散射和守恒律认识粒子家族。</p></article>
+<article class="book"><strong>进阶计算 · Schwartz 或 Srednicki</strong><p>选一本系统做题。Schwartz 的《Quantum Field Theory and the Standard Model》把计算接到标准模型，Srednicki 的《Quantum Field Theory》适合按短章逐步练习。</p></article>
+</section></main>
+<footer><div class="wrap row"><small>物理图像 · 粒子物理学习指南</small><a href="#home">回到顶部 ↑</a></div></footer>
+<dialog id="modal"><div class="row"><h2 id="title"></h2><button class="round" id="closeBtn" aria-label="关闭">✕</button></div><canvas id="demo"></canvas><label id="adjust"><span></span> <input type="range" min="0" max="100" aria-label="调节示意图"></label><div id="explain"></div></dialog>
+<script>
+window.addEventListener("resize",()=>{if(modal.open)plot()})
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+function read(k){try{return localStorage.getItem(k)}catch{}}
+function save(k,v){try{localStorage.setItem(k,v)}catch{}}
+const root=document.documentElement
+root.classList.toggle('dark',read('dark')==='true')
+$('#theme').onclick=()=>{save('dark',root.classList.toggle('dark'));draw()}
+const canvas=$('#field'),ctx=canvas.getContext('2d'),{sin,cos,exp,PI}=Math
+let t=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,w,h,pulse
+function resize(){w=canvas.clientWidth;h=canvas.clientHeight;let d=Math.min(devicePixelRatio,2);canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);draw()}
+function point(u,v){
+let a=u+.045*sin(v*4+t*.4),z=.31*exp(-((a-.54)**2*65+(v-.41)**2*10))+.17*exp(-((a-.89)**2*78+(v-.7)**2*14))+.125*exp(-((a-.24)**2*110+(v-.6)**2*14))+.055*sin(12*u+v*6+t)*cos(v*4-t*.4)
+let x=(u+.23*(v-.5))*w,y=(.34+v*.53-z+.045*sin(u*9+v*3+t*.5))*h
+if(pulse){let r=Math.hypot(x-pulse.x,y-pulse.y)/h-(t-pulse.t)*.36;y+=h*.084*cos(38*r)*exp(-60*r*r)}
+return [x,y]}
+function orb(x,y,r){
+let g=ctx.createRadialGradient(x,y,0,x,y,r*4);g.addColorStop(0,'#fff');g.addColorStop(.31,'#9670ff88');g.addColorStop(1,'#977aff00');ctx.fillStyle=g;ctx.fillRect(x-r*4,y-r*4,r*8,r*8)
+g=ctx.createRadialGradient(x-r*.3,y-r*.42,0,x,y,r);g.addColorStop(0,'white');g.addColorStop(.29,'#d4bfff');g.addColorStop(.76,'#7945ff');g.addColorStop(1,'#4f2bdf');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,PI*2);ctx.fill()}
+function draw(){
+ctx.clearRect(0,0,w,h)
+const dark=root.classList.contains('dark'),c=dark?'177,153,255':'103,61,235'
+for(let i=1;i<150;i++){ctx.fillStyle='rgba('+c+','+(.22+.2*sin(i*9+t))+')';ctx.beginPath();ctx.arc(w*(sin(i*73)*.5+.5),h*(cos(i*i)*.44+.5),i%8?1:2,0,7);ctx.fill()}
+let prev=[]
+for(let j=0;j<=58;j++){
+let v=j/58,pts=[]
+ctx.beginPath()
+for(let i=0;i<=114;i++){let p=point(i/92-.13,v);pts.push(p);ctx.lineTo(...p)}
+ctx.strokeStyle='rgba('+c+','+(.19+.43*sin(PI*v))+')';ctx.lineWidth=.86;ctx.stroke()
+if(j){ctx.beginPath();pts.forEach((p,i)=>{ctx.moveTo(...prev[i]);ctx.lineTo(...p)});ctx.strokeStyle='rgba('+c+','+(.1+.37*sin(v*PI))+')';ctx.stroke()
+ctx.beginPath();pts.forEach((p,i)=>{if((i+j)%3===0)ctx.rect(...p,1.65,1.65)});ctx.fillStyle=dark?'white':'#754bfc';ctx.fill()}
+prev=pts}
+for(let [u,v,r] of [[.28,.36,7],[.54,.41,13],[.5,.89,6],[.76,.61,9],[.84,.22,4],[.32,.79,4],[.92,.78,5],[.66,.08,4]])orb(...point(u,v),r*Math.min(1,w/630))
+let [x,y]=point(.54,.41),d=Math.min(w/9,h*.13);ctx.strokeStyle=dark?'#c2aaff':'#7354db';ctx.beginPath();ctx.moveTo(x+9,y-10);ctx.lineTo(x+d,y-d);ctx.lineTo(x+d*1.45,y-d);ctx.stroke();ctx.fillStyle=ctx.strokeStyle;ctx.font='italic '+Math.min(24,w/25+5)+'px Georgia';ctx.fillText('φ(x, t)',x+d*1.55,y-d+5)
+}
+canvas.onclick=e=>{pulse={x:e.offsetX,y:e.offsetY,t};if(!playing)toggle();draw()}
+function icon(){$('#pause').innerHTML='<svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor"><path d="'+(playing?'M5 3h3v14H5zm7 0h3v14h-3z':'M5 2l13 8-13 8z')+'"/></svg>';$('#pause').ariaLabel=playing?'暂停动画':'播放动画'}
+function toggle(){playing=!playing;icon()}
+$('#pause').onclick=toggle;icon();resize();window.addEventListener('resize',resize)
+let last=0
+function tick(now){if(playing&&now-last>32&&canvas.getBoundingClientRect().bottom>0){t+=Math.min(60,now-last)*.00085;last=now;if(pulse&&t-pulse.t>4)pulse=null;draw()}requestAnimationFrame(tick)}requestAnimationFrame(tick)
+const topics=[
+['量子场论','QFT','#7043e8','场遍布空间，粒子是场的量子化激发。想象一整片相互连接的振子。','振动模式','把一根弦分成许多小段，每段都能上下振动，相邻小段互相牵动。拖动滑块，数一数两端之间有几个波腹。波腹越多，波长越短。','量子化后，每个简正模式都像一个量子谐振子。给频率 ω 的模式增加一份能量 ℏω，就增加了一个该模式的量子。图中显示的是经典模式的形状，波峰个数不代表粒子数。'],
+['标准模型','SM','#2374d7','哪些场存在？它们如何相互作用？用同一套对称性语言描述三种基本相互作用。','选择世代','把物质粒子按世代排列。每一代都有两种夸克、一种带电轻子和一种中微子。拖动滑块切换三代，观察相同的电荷结构。','日常物质主要由第一代的上夸克、下夸克和电子组成。三代共享规范相互作用的基本结构，但对应粒子的质量不同。中微子的质量和混合需要扩展最小标准模型。'],
+['希格斯机制','HIGGS','#078879','希格斯场在真空中取非零值。由此，W 和 Z 玻色子获得质量，光子仍然无质量。','势能参数','这是墨西哥帽势沿直径的截面。向右拖动，中心从谷底变成山顶，最低点移到两侧。圆点标出一个能量最低的场值。','把曲线绕中心竖轴旋转，就能想象一圈等高的谷底。沿半径方向的小振动对应希格斯粒子。这个简化模型只展示势能形状，滑块不代表真实时间。']]
+function art(n,color){
+let s='',path=(d,o=.7)=>s+='<path d="'+d+'" opacity="'+o+'"/>',ball=(x,y,r)=>s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="url(#g'+n+')" stroke="none"/>'
+if(!n){for(let i=0;i<22;i++)path('M5 '+(65+i)+' C43 '+(68-i*2)+' 49 '+(3+i*6)+' 83 '+(51+i)+' S119 '+(100-i*4)+' 155 '+(26+i),.48);ball(63,37,9);ball(111,77,5)}
+if(n===1){for(let a of [0,60,120])s+='<ellipse cx="86" cy="59" rx="59" ry="21" transform="rotate('+a+' 86 59)" opacity=".7"/>';ball(86,59,15);ball(36,48,6);ball(112,103,6);ball(110,15,5)}
+if(n===2){for(let j=0;j<17;j++){let r=67*j/16;s+='<ellipse cx="83" cy="'+(85-62*(r*r/2350-1)**2)+'" rx="'+r+'" ry="'+r*.27+'" opacity=".54"/>'}for(let i=0;i<30;i++){let d='';for(let r=0;r<=67;r++)d+=(r?'L':'M')+(83+cos(i*PI/15)*r)+' '+(85-62*(r*r/2350-1)**2+sin(i*PI/15)*r*.27);path(d,.37)}ball(114,84,8)}
+return '<svg class="art" viewBox="0 0 165 120" fill="none" stroke="'+color+'" stroke-width="1" aria-hidden="true"><defs><radialGradient id="g'+n+'" cx=".32" cy=".25" r=".8"><stop stop-color="white"/><stop offset=".85" stop-color="'+color+'"/></radialGradient></defs>'+s+'</svg>'}
+$('.grid').innerHTML=topics.map(([name,en,c,p],i)=>'<button class="card" style="--c:'+c+'">'+art(i,c)+'<span class="tag">'+en+'</span><h3>'+name+'</h3><p>'+p+'</p><span class="more">互动探索　→</span></button>').join('')
+const modal=$('#modal'),slider=$('#adjust input')
+let current
+all('.card').forEach((el,i)=>el.onclick=()=>{current=i;let a=topics[i];$('#title').textContent=a[0];$('#explain').innerHTML='<p>'+a[5]+'</p><p>'+a[6]+'</p>';slider.max=[6,3,100][i];slider.min=1;slider.value=[2,1,88][i];modal.showModal();plot()})
+$('#closeBtn').onclick=()=>modal.close()
+slider.oninput=plot
+function plot(){
+let el=$('#demo'),g=el.getContext('2d'),W=el.clientWidth,V=+slider.value,i=current,c=topics[i][2]
+el.width=W*2;el.height=360;g.scale(2,2);g.strokeStyle=c;g.fillStyle=c;g.textAlign='center';g.lineWidth=2
+$('#adjust span').textContent=topics[i][4]+' '+V+'　'
+function dot(x,y,r){g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+if(i===1){let names=[['上夸克','下夸克','电子','电子中微子'],['粲夸克','奇夸克','μ 子','μ 子中微子'],['顶夸克','底夸克','τ 子','τ 子中微子']][V-1];names.forEach((name,k)=>{let x=W*(.25+.5*(k%2)),y=36+82*Math.floor(k/2);g.font='bold 17px sans-serif';g.fillText(name,x,y);g.font='14px Arial';g.fillText(['+2e/3','−e/3','−e','0'][k],x,y+24)});return}
+let a=(V-50)/50,at=x=>i?106-34*(x**4-2*a*x*x):90-58*sin(V*PI*(x+1.5)/3)
+g.globalAlpha=.28;g.fillRect(14,i?106:90,W-28,1);g.fillRect(W/2,8,1,164);g.globalAlpha=1;g.beginPath()
+for(let j=0;j<=300;j++)g.lineTo(16+(W-32)*j/300,at(j/100-1.5));g.stroke()
+if(i){let x=Math.sqrt(Math.max(a,0));dot(W/2+x*(W-32)/3,at(x),7)}else for(let j=0;j<=24;j++)dot(16+(W-32)*j/24,at(j/8-1.5),4)
+}
+const lessons=[
+['补齐三个数学工具','1–2 周','从一个弹簧开始，为什么只写能量就能得到运动方程？',
+'<b>从作用量到守恒律。</b> 写下 L = ½mẋ² − ½kx²，沿路径对时间积分得到作用量 S。真实运动使 S 的一阶变化为零，代入欧拉–拉格朗日方程就得到 mẍ = −kx。常说的“最小作用量”更准确地说是驻作用量。诺特定理把连续对称性与守恒量联系起来，例如时间平移对称对应能量守恒。',
+'<b>把时间和空间放在一起。</b> 四矢量 x<sup>μ</sup>包含 (ct, x, y, z)。洛伦兹变换会改变各分量，保持 c²t² − x² − y² − z² 不变。这让我们能写出不同惯性系都适用的场方程。',
+'<b>给振子加一份能量。</b> 量子振子的能级是 Eₙ = ℏω(n + ½)。产生算符 a† 把 n 提高 1，湮灭算符 a 把 n 降低 1，且 a|0⟩ = 0。时间紧时，优先练熟拉格朗日方程和算符代数。',
+'能否从 L 推出弹簧的运动方程，并解释为什么相邻能级差恒为 ℏω？'],
+['量子场论的物理图像','2–4 周','一条振子链怎样变成粒子？',
+'<b>从离散到连续。</b> 想象用弹簧串起来的一排小球。让间距趋近零，同时保持线密度和波速有限，每个球的位移就变成连续的标量场 φ(x,t)。换到简正模式，每个独立模式都是一个谐振子。量子化后，晶格振动的量子叫声子，相对论性自由标量场的量子则是自旋为零的粒子。',
+'<b>读懂一张图。</b> 自由场的每个模式各自演化，加入 λφ⁴ 相互作用后模式之间能交换能量。费曼图把微扰展开中的项画出来。顶点来自相互作用项，内线对应传播子，描述两点之间的场关联。粒子总数可以改变，能量、动量和相应的守恒荷仍要守恒。',
+'<b>改变观察尺度。</b> 用不同动量探测电荷，真空极化的影响也不同。重整化把理论参数与指定尺度下的测量联系起来，耦合随能标变化称为跑动。可以类比统计物理里逐步粗粒化的重整化群。先练无闭环的树图，再学圈图。',
+'画出 φ⁴ 理论最简单的二入二出树图。为什么一个顶点就够了？'],
+['规范对称性','2–3 周','如果每个位置都能独立选择相位，怎样比较相邻两点的场？',
+'<b>从 QED 出发。</b> 给电子场乘上相位 e<sup>iα</sup>，若 α 随位置变化，普通导数会多出一项。把导数换成 D<sub>μ</sub> = ∂<sub>μ</sub> + iqA<sub>μ</sub>，让 A<sub>μ</sub> 随相位选择相应改变，就能抵消这一项。加入电磁场的动力学并量子化，得到光子。',
+'<b>从相位到矩阵。</b> U(1) 的相位相乘可以交换顺序。SU(2) 和 SU(3) 的矩阵变换通常不能交换，因此杨–米尔斯理论中的规范场本身也会相互作用。胶子彼此作用就是一个例子。',
+'<b>质量难题。</b> 直接写入光子的质量项 m²A<sub>μ</sub>A<sup>μ</sup>/2 会破坏通常的局域 U(1) 规范不变性。弱相互作用距离很短，传递它的 W、Z 却很重。怎样在保留规范结构的同时得到质量？',
+'试着对 e<sup>iα(x)</sup>ψ(x) 求导，找出需要规范场抵消的那一项。'],
+['自发对称破缺与希格斯机制','1–2 周','一个对称的势，为什么会有偏离中心的最低点？',
+'<b>先看铁磁体。</b> 在理想各向同性的铁磁体里，各方向地位相同，低温下磁化却会选定一个方向。类似地，V = −μ²|φ|² + λ|φ|⁴（μ²、λ 均为正）在一圈非零场值处最低。打开希格斯互动图，观察中心如何失去稳定性。',
+'<b>沿谷底走，或爬上山坡。</b> 相对论性理论中，连续全局对称性自发破缺会产生无质量的 Goldstone 模式。电弱理论里，在选定规范后，希格斯场的三个方向自由度成为 W⁺、W⁻ 和 Z 的纵向偏振，常说它们被“吃掉”了。径向振动留下来，成为希格斯粒子。',
+'<b>光子为什么例外？</b> 真空保留电磁 U(1)，所以光子仍无质量。可类比超导体的迈斯纳效应，磁场进入材料后迅速衰减，相当于介质中的光子获得有效质量。这个类比只适用于介质内部。',
+'无质量矢量粒子有两个物理偏振，有质量时有三个。三个弱玻色子一共要增加几个自由度？'],
+['标准模型全景','2 周','把已知粒子放在一起，哪些规律终于连上了？',
+'<b>物质与相互作用。</b> 三代夸克和轻子组成物质场。SU(3) × SU(2) × U(1) 分别对应色、弱同位旋和弱超荷。八种胶子传递强相互作用，电弱破缺后出现 W⁺、W⁻、Z 和光子。引力不在这套理论中。',
+'<b>左右有别。</b> 带电弱流只耦合左手手征的费米子场及其对应反粒子，镜像变换会交换左右，因此弱相互作用破坏宇称。夸克的弱相互作用本征态和质量本征态不完全重合，CKM 矩阵描述这种混合。',
+'<b>质量从哪里来？</b> 带电费米子通过汤川耦合获得质量，m = yv/√2。真空期望值 v 相同，耦合 y 不同，所以电子和顶夸克的质量相差很大。质子的大部分质量则来自强相互作用的动力学。',
+'<b>2012 年的拼图。</b> ATLAS 和 CMS 发现约 125 GeV 的新玻色子，后续测量表明其性质符合标准模型希格斯粒子的预言。它补齐了标准模型预言的粒子名单，暗物质和中微子质量等问题仍待解答。',
+'分别用一句话解释 W 玻色子、电子和质子的质量来源。']]
+$('#lessons').innerHTML=lessons.map(([name,time,q,...ps],i)=>{let end=ps.pop();return '<details><summary><span>0'+i+'</span>'+name+'<small>'+time+'</small></summary><div class="lesson"><b>'+q+'</b>'+ps.map(p=>'<p>'+p+'</p>').join('')+'<aside><em>自测　</em>'+end+'</aside><label><input type="checkbox" '+(read('done'+i)==='true'?'checked':'')+'> 已完成第 '+i+' 步</label></div></details>'}).join('')
+const checks=all('details input')
+function progress(){$('#progress').textContent='约 8–13 周　·　已完成 '+checks.filter(x=>x.checked).length+' / 5'}
+checks.forEach((x,i)=>x.onchange=()=>{save('done'+i,x.checked);progress()});progress()
+$('#start').onclick=()=>{$('details').open=true}
+function nav(){let index=all('main section').filter(s=>s.getBoundingClientRect().top<=135).length-1;if(innerHeight+scrollY>=document.body.scrollHeight-2)index=3;all('nav a').forEach((a,i)=>a.classList.toggle('active',i===index))}
+addEventListener('scroll',nav);nav()
+</script></html>
